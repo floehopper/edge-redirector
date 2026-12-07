@@ -1,6 +1,6 @@
 'use strict';
 
-exports.handler = function(event, context, callback) {
+export const handler = async(event) => {
   const request = event.Records[0].cf.request;
 
   const mapping = [
@@ -61,5 +61,5 @@ exports.handler = function(event, context, callback) {
     };
   };
 
-  callback(null, response);
+  return response;
 };
